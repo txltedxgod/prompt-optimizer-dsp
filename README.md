@@ -1,5 +1,7 @@
 # DSPy Prompt Optimizer
 
+[English](README.md) · [Українська](README.uk.md)
+
 Multi-candidate prompt compilation, bootstrapping, and deterministic evaluation engine with a FastAPI REST interface.
 
 ## Features
