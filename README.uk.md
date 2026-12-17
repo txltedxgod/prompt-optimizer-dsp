@@ -2,15 +2,47 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/prompt-optimizer-dsp/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/prompt-optimizer-dsp/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Детермінований компілятор і евристичний оцінювач промптів (підказки заземлення, критерії структури, few-shot форматування, оцінка token F1 та валідація JSON) на **FastAPI**.
 
+## Ключові особливості
+
+- **Чітка структура на Python** — основні компоненти зосереджені в `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
+- **HTTP API** — надає `3` маршрутів, зокрема `GET /health`.
+
 ---
+
+## Архітектура
+
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
+```
+
+## Структура проєкту
+
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+CONTRIBUTING.md
+Dockerfile
+Makefile
+SECURITY.md
+docker-compose.yml
+dspy_opt/ (__init__.py, api.py, optimizer.py)
+pyproject.toml
+requirements.txt
+tests/ (test_opt.py)
+```
 
 ## Швидкий старт
 
 ```bash
 pip install -r requirements.txt
-uvicorn dspy_opt.api:app --reload --host 0.0.0.0 --port 8000
+uvicorn dspy_opt.api:app --host 0.0.0.0 --port 8000
 ```
 
 ### Docker Compose
@@ -19,10 +51,15 @@ uvicorn dspy_opt.api:app --reload --host 0.0.0.0 --port 8000
 docker compose up --build
 ```
 
-## Тестування та лінтинг
+## Ендпоїнти API
+
+- `GET /health`
+- `POST /api/v1/optimize`
+- `POST /api/v1/evaluate`
+
+## Тестування
 
 ```bash
-pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
